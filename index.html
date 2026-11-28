@@ -9,7 +9,27 @@
 .bit-extra{background:var(--soft);border:1px solid var(--line);padding:17px;margin:16px 0;color:var(--muted);font-size:12px;line-height:1.7}.bit-number{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.bit-number strong{color:var(--hover);font-size:15px;direction:ltr}.bit-extra .field{margin-top:12px}.bit-extra input[type=file]{font-size:12px}dialog#proofDialog{border:0;border-radius:8px;padding:20px;background:var(--soft);max-width:95vw;box-shadow:0 20px 80px #24182155}dialog#proofDialog::backdrop{background:#241821aa}
 @media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;gap:22px;padding-top:28px}.hero-copy{order:2;padding:8px 0 25px}.hero-img{order:1;min-height:460px;border-radius:150px 150px 0 0}.hero h1{font-size:60px}.about-grid,.booking,.contact-grid{grid-template-columns:1fr;gap:34px}.about-photo{height:390px}.services{grid-template-columns:1fr 1fr}.section{padding:76px 0}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px 180px}.tile:first-child{grid-row:span 2}.future{align-items:flex-start;flex-direction:column}.booking-copy h2{font-size:40px}}
 @media(max-width:520px){.shell{width:calc(100% - 34px)}.nav{height:66px}.logo{font-size:21px}.navright{gap:4px}.navright .btn{padding:11px 13px;font-size:10px}.hero-img{min-height:360px}.hero h1{font-size:51px}.hero p{font-size:14px}.strip{gap:12px 20px;font-size:9px}.section{padding:62px 0}.section-title{margin-bottom:32px}.section-title h2{font-size:37px}.about-photo{height:320px}.about-copy h2{font-size:38px}.services{gap:9px}.service{padding:19px 15px;min-height:164px}.service h3{font-size:18px;margin-top:24px}.gallery{grid-template-rows:190px 145px 145px;gap:8px}.tile span{font-size:15px;bottom:12px;left:12px}.bookcard{padding:22px 17px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-copy h2{font-size:39px}.quote blockquote{font-size:21px}.future{padding:32px 23px}.contact-grid h2{font-size:36px}}
-</style></head>
+/* phone layout refinement */
+@media(max-width:700px){
+  html{scroll-padding-top:72px}
+  body{overflow-x:hidden}
+  .nav{height:auto;min-height:64px;gap:8px;padding-block:8px;flex-wrap:wrap}
+  .navright{margin-inline-start:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .navright .lang,.navright .btn{min-height:44px}
+  .hero-img{min-height:clamp(280px,62svh,400px)}
+  .hero-actions .btn{min-height:48px}
+  .booking{gap:22px;min-width:0}
+  .bookcard{min-width:0;padding:20px 15px;border-radius:14px}
+  .fields{grid-template-columns:minmax(0,1fr);gap:13px}
+  .field,.field.full{grid-column:1/-1;min-width:0}
+  .field input,.field select,.field textarea,.contact-form input,.contact-form textarea{width:100%;min-height:48px;font-size:16px}
+  .payments{gap:8px}
+  .payments label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px}
+  .deposit{align-items:flex-start;gap:12px}
+  .bookcard form>.btn,.contact-form .btn{width:100%;min-height:50px}
+  .contact-form{min-width:0}
+  .toast{width:calc(100% - 32px);max-width:420px;text-align:center;bottom:16px}
+}</style></head>
 <body dir="ltr">
 <header class="topbar"><div class="shell nav"><a class="logo" href="#home">Sahar Beauty</a><nav class="navlinks"><a href="#about" data-t="navAbout">About</a><a href="#services" data-t="navServices">Services</a><a href="#gallery" data-t="navGallery">Portfolio</a><a href="#contact" data-t="navContact">Contact</a></nav><div class="navright"><select class="lang" id="language" aria-label="Language"><option value="en">EN</option><option value="ar">عربي</option><option value="he">עברית</option></select><a class="btn" href="#booking" data-t="bookNow">Book Now</a></div></div></header>
 <main id="home">
