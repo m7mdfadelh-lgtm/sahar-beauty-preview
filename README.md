@@ -36,3 +36,9 @@
 - `whatsapp-messages-migration.sql` — יש להריץ פעם אחת ב‑Supabase SQL Editor כדי להוסיף עריכת הודעות WhatsApp; הודעת בקשת החשבון הציבורית נשמרת בהגדרה הציבורית, ותבניות פרטי הבנק ואישור התור נשמרות בהגדרות הפרטיות.
 - `supabase/functions/admin-login` — תיווך שרת מאובטח לכניסה בשם משתמש וסיסמה ולהגדרה ראשונית.
 - `admin.webmanifest` ואייקוני `admin-icon-*` — התקנת דף הניהול במסך הבית.
+
+## Manual deposit workflow
+
+After a client submits an appointment request, the admin dashboard can send an Arabic WhatsApp message containing a one-time link for that appointment. The client must enter the same name and phone number, choose Bit or bank transfer, and upload a payment screenshot. The proof is stored privately and linked to that appointment. The owner reviews it in the dashboard, opens the proof, and confirms receipt before the appointment is approved.
+
+Before publishing the matching site files, run `payment-workflow-migration.sql` once in the Sahar Beauty Supabase SQL Editor. Then publish the repository so `payment.html` is available next to `admin.html` and `index.html`.
