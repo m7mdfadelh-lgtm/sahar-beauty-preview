@@ -28,12 +28,12 @@ create table if not exists public.appointments (
   ready_time time not null,
   makeup_start time not null,
   duration_minutes integer not null check (duration_minutes between 5 and 480),
-  payment_method text not null check (payment_method in ('bit','bank','cash')),
+  payment_method text not null default 'pending' check (payment_method in ('pending','bit','bank','cash')),
   deposit_ils integer not null default 100 check (deposit_ils = 100),
   proof_path text,
   status text not null default 'pending' check (status in ('pending','approved')),
   created_at timestamptz not null default now(),
-  constraint deposit_methods_require_proof check (payment_method not in ('bit','bank') or proof_path is not null)
+  constraint appointments_request_proof_null check (payment_method <> 'pending' or proof_path is null)
 );
 
 alter table public.business_public_config enable row level security;
@@ -60,7 +60,7 @@ create policy "clients can submit pending requests" on public.appointments for i
   with check (
     exists (select 1 from public.business_public_config where id = 1)
     and status = 'pending' and deposit_ils = 100
-    and (payment_method not in ('bit','bank') or proof_path is not null)
+    and payment_method = 'pending' and proof_path is null
   );
 drop policy if exists "owner reads appointments" on public.appointments;
 create policy "owner reads appointments" on public.appointments for select to authenticated
