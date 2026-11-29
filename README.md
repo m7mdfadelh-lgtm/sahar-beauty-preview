@@ -42,3 +42,9 @@
 After a client submits an appointment request, the admin dashboard can send an Arabic WhatsApp message containing a one-time link for that appointment. The client must enter the same name and phone number, choose Bit or bank transfer, and upload a payment screenshot. The proof is stored privately and linked to that appointment. The owner reviews it in the dashboard, opens the proof, and confirms receipt before the appointment is approved.
 
 Before publishing the matching site files, run `payment-workflow-migration.sql` once in the Sahar Beauty Supabase SQL Editor. Then publish the repository so `payment.html` is available next to `admin.html` and `index.html`.
+
+## Admin usability update
+
+The admin appointment screen now includes clickable summary cards, search and status/date filters, and mobile-friendly appointment cards sorted with payment proofs needing review first. Private admin settings also include weekly working hours (default 12:00–19:00) and date exceptions. These hours are not displayed to clients and do not block or hide booking requests.
+
+For an existing Supabase project, run `admin-usability-migration.sql` once in the Supabase SQL Editor before deploying the updated admin page. New projects get the same private columns through `supabase-setup.sql`.
