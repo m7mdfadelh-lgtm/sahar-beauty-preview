@@ -34,6 +34,7 @@
 - `services-migration.sql` — יש להריץ פעם אחת ב‑Supabase SQL Editor לפני פרסום הקבצים המעודכנים; הוא מוסיף את קטלוג השירותים והרשאותיו.
 - `site-texts-migration.sql` — יש להריץ פעם אחת ב‑Supabase SQL Editor כדי לאפשר שמירה של טקסטים ערוכים באתר.
 - `whatsapp-messages-migration.sql` — יש להריץ פעם אחת ב‑Supabase SQL Editor כדי להוסיף עריכת הודעות WhatsApp; הודעת בקשת החשבון הציבורית נשמרת בהגדרה הציבורית, ותבניות פרטי הבנק ואישור התור נשמרות בהגדרות הפרטיות.
+- ppointment-delete-migration.sql — להריץ פעם אחת ב‑Supabase כדי לאפשר לבעלת העסק למחוק תור ולמחוק יחד איתו אסמכתת תשלום פרטית.
 - `supabase/functions/admin-login` — תיווך שרת מאובטח לכניסה בשם משתמש וסיסמה ולהגדרה ראשונית.
 - `admin.webmanifest` ואייקוני `admin-icon-*` — התקנת דף הניהול במסך הבית.
 
