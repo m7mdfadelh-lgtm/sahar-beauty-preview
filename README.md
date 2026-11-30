@@ -48,3 +48,11 @@ Before publishing the matching site files, run `payment-workflow-migration.sql` 
 The admin appointment screen now includes clickable summary cards, search and status/date filters, and mobile-friendly appointment cards sorted with payment proofs needing review first. Private admin settings also include weekly working hours (default 12:00–19:00) and date exceptions. These hours are not displayed to clients and do not block or hide booking requests.
 
 For an existing Supabase project, run `admin-usability-migration.sql` once in the Supabase SQL Editor before deploying the updated admin page. New projects get the same private columns through `supabase-setup.sql`.
+
+## Mobile alerts and appointment request editing
+
+The admin PWA can receive background Web Push alerts for a new booking request and for a newly uploaded payment proof. In the admin account area, the owner enables notifications from a user gesture and may send a test alert. On iPhone, the admin page must first be added to the Home Screen and notifications allowed. The site also refreshes the visible appointment queue every 30 seconds.
+
+The admin can edit a request's customer name, phone, service, date, and requested ready time before approving it. The makeup start time is recalculated from the service duration. The public Instagram link points to `@11saharbeauty`.
+
+For an existing Supabase project, run `appointment-admin-push-migration.sql` once in SQL Editor. Deploy the `admin-push` Edge Function from `supabase/functions/admin-push/index.ts` with the included `supabase/config.toml` setting. Its VAPID key pair is generated on first owner setup and saved in a service-role-only table. Then publish the website files and enable notifications from the admin page on the phone.
