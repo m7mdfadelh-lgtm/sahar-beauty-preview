@@ -18,6 +18,7 @@ create table if not exists public.business_private_settings (
   bank_details text not null default '',
   working_hours jsonb not null default '{"sun":{"enabled":true,"start":"12:00","end":"19:00"},"mon":{"enabled":true,"start":"12:00","end":"19:00"},"tue":{"enabled":true,"start":"12:00","end":"19:00"},"wed":{"enabled":true,"start":"12:00","end":"19:00"},"thu":{"enabled":true,"start":"12:00","end":"19:00"},"fri":{"enabled":true,"start":"12:00","end":"19:00"},"sat":{"enabled":true,"start":"12:00","end":"19:00"}}'::jsonb,
   date_overrides jsonb not null default '[]'::jsonb,
+  service_prices jsonb not null default '{}'::jsonb,
   whatsapp_messages jsonb not null default '{"bankDetails":"مرحبًا {name}، لتأكيد موعد المكياج، يُرجى تحويل عربون بقيمة 100 ₪ إلى الحساب التالي:\\n{bankDetails}\\nبعد التحويل، أرسلي صورة إثبات الدفع عبر WhatsApp. سأراجع التحويل وأؤكد حجزكِ. شكرًا لكِ، سهر | Sahar Beauty","approval":"مرحبًا {name}، تم تأكيد موعدكِ للمكياج بتاريخ {date}. يبدأ المكياج الساعة {start}، وستكونين جاهزة بحلول الساعة {ready}. أتطلع إلى لقائكِ! سهر | Sahar Beauty"}'::jsonb
 );
 
